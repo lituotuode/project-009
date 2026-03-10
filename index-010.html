@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeLock | 时间胶囊</title>
+    <style>
+        body { background: #050505; color: #ff79c6; font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .timer-box { border: 1px dashed #ff79c6; padding: 40px; border-radius: 4px; text-align: center; }
+        .countdown { font-size: 32px; margin: 20px 0; color: #bd93f9; }
+        #secretContent { display: none; color: #f8f8f2; line-height: 1.8; text-align: left; max-width: 400px; animation: fadeIn 2s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .label { font-size: 12px; opacity: 0.6; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <div class="timer-box">
+        <div id="lockView">
+            <div class="label">DISTANCE TO THE MOMENT</div>
+            <div id="timer" class="countdown">00:00:00:00</div>
+            <div class="label">时间未到，封印中...</div>
+        </div>
+
+        <div id="secretContent">
+            <h3>> 封印解除</h3>
+            <p>既然你等到了这一秒，</p>
+            <p>说明时间终究没有辜负我们的约定。</p>
+            <p>我想对你说：[ 你的专属告白内容 ]</p>
+            <p style="text-align: right;">—— 写于 2026.03.09</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. 设置你的目标时间 (年-月-日 时:分:秒)
+        const targetTimeStr = "2026-05-20 05:20:00";
+        const targetTime = new Date(targetTimeStr).getTime();
+
+        const timerEffect = setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetTime - now;
+
+            if (diff <= 0) {
+                // 时间到了！
+                clearInterval(timerEffect);
+                document.getElementById('lockView').style.display = 'none';
+                document.getElementById('secretContent').style.display = 'block';
+            } else {
+                // 计算剩余 天、时、分、秒
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('timer').innerText = 
+                    `${String(days).padStart(2, '0')}d ${String(hours).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
